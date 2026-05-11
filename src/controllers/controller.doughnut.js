@@ -7,13 +7,13 @@ import {toRadians, PI, TAU, HALF_PI, _angleBetween} from '../helpers/helpers.mat
  * @typedef { import('../core/core.controller.js').default } Chart
  */
 
-function getRatioAndOffset(rotation, circumference, cutout) {
+function getRatioAndOffset(rotation, circumference, cutout, shrinkwrap) {
   let ratioX = 1;
   let ratioY = 1;
   let offsetX = 0;
   let offsetY = 0;
   // If the chart's circumference isn't a full circle, calculate size as a ratio of the width/height of the arc
-  if (circumference < TAU) {
+  if (shrinkwrap && circumference < TAU) {
     const startAngle = rotation;
     const endAngle = startAngle + circumference;
     const startX = Math.cos(startAngle);
@@ -67,6 +67,9 @@ export default class DoughnutController extends DatasetController {
 
     // The outer radius of the chart
     radius: '100%',
+
+    // Whether to use only the visible circumference for layout.
+    shrinkwrap: true,
 
     // Spacing between arcs
     spacing: 0,
@@ -222,7 +225,7 @@ export default class DoughnutController extends DatasetController {
     // If we only consider our dataset, this can cause problems when two datasets
     // are both less than a circle with different rotations (starting angles)
     const {circumference, rotation} = this._getRotationExtents();
-    const {ratioX, ratioY, offsetX, offsetY} = getRatioAndOffset(rotation, circumference, cutout);
+    const {ratioX, ratioY, offsetX, offsetY} = getRatioAndOffset(rotation, circumference, cutout, this.options.shrinkwrap);
     const maxWidth = (chartArea.width - spacing) / ratioX;
     const maxHeight = (chartArea.height - spacing) / ratioY;
     const maxRadius = Math.max(Math.min(maxWidth, maxHeight) / 2, 0);

@@ -217,6 +217,48 @@ describe('Chart.controllers.doughnut', function() {
     });
   });
 
+  it('should lay out partial circumference charts as full circles when shrinkwrap is false', function() {
+    var chart = window.acquireChart({
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [1, 3]
+        }],
+        labels: ['label0', 'label1']
+      },
+      options: {
+        plugins: {
+          legend: false,
+          title: false
+        },
+        cutout: '50%',
+        rotation: 270,
+        circumference: 90,
+        shrinkwrap: false,
+        elements: {
+          arc: {
+            borderWidth: 0
+          }
+        }
+      }
+    });
+
+    var meta = chart.getDatasetMeta(0);
+
+    [
+      {c: Math.PI / 8, s: Math.PI, e: Math.PI + Math.PI / 8},
+      {c: 3 * Math.PI / 8, s: Math.PI + Math.PI / 8, e: Math.PI + Math.PI / 2}
+    ].forEach(function(expected, i) {
+      expect(meta.data[i].x).toBeCloseToPixel(256);
+      expect(meta.data[i].y).toBeCloseToPixel(256);
+      expect(meta.data[i].outerRadius).toBeCloseToPixel(256);
+      expect(meta.data[i].innerRadius).toBeCloseToPixel(128);
+      expect(meta.data[i].circumference).toBeCloseTo(expected.c, 8);
+      expect(meta.data[i].startAngle).toBeCloseTo(expected.s, 8);
+      expect(meta.data[i].endAngle).toBeCloseTo(expected.e, 8);
+    });
+  });
+
   it('should treat negative values as positive', function() {
     var chart = window.acquireChart({
       type: 'doughnut',

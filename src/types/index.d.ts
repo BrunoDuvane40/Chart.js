@@ -330,6 +330,12 @@ export interface DoughnutControllerChartOptions {
   radius: Scriptable<number | string, ScriptableContext<'doughnut'>>;
 
   /**
+   * Whether to use only the visible circumference for layout. When false, partial doughnut and pie charts are laid out as if they were full circles.
+   * @default true
+   */
+  shrinkwrap: boolean;
+
+  /**
    * Starting angle to draw arcs from.
    * @default 0
    */

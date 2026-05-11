@@ -193,6 +193,7 @@ These are the customisation options specific to Pie & Doughnut charts. These opt
 | `radius` | `number`\|`string` | `100%` | The outer radius of the chart. If `string` and ending with '%', percentage of the maximum radius. `number` is considered to be pixels.
 | `rotation` | `number` | 0 | Starting angle to draw arcs from.
 | `circumference` | `number` | 360 | Sweep to allow arcs to cover.
+| `shrinkwrap` | `boolean` | `true` | If true, partial circumference charts use only the visible arc bounds for layout. If false, partial doughnut and pie charts are laid out as if they were full circles.
 | `animation.animateRotate` | `boolean` | `true` | If true, the chart will animate in with a rotation animation. This property is in the `options.animation` object.
 | `animation.animateScale` | `boolean` | `false` | If true, will animate scaling the chart from the center outwards.
 

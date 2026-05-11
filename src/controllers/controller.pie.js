@@ -19,6 +19,9 @@ export default class PieController extends DoughnutController {
     circumference: 360,
 
     // The outer radius of the chart
-    radius: '100%'
+    radius: '100%',
+
+    // Whether to use only the visible circumference for layout.
+    shrinkwrap: true
   };
 }
